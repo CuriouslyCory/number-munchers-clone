@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { GameState } from "~/lib/game-logic";
+import type { GameState } from "~/lib/game-session";
 import { highScores } from "~/lib/high-scores";
 
 export function useSaveHighScore(

@@ -1,4 +1,4 @@
-import type { GameState } from "./game-logic";
+import type { GameState } from "./game-session";
 
 interface HighScore {
   name: string;

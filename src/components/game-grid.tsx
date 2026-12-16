@@ -1,5 +1,6 @@
 import { BOARD_COLUMNS, BOARD_ROWS, type Position } from "~/lib/board-geometry";
-import type { Cell, Troggle } from "~/lib/game-logic";
+import type { Cell } from "~/lib/game-logic";
+import type { Troggle } from "~/lib/game-session";
 import MuncherCharacter from "./muncher-character";
 import TroggleCharacter from "./troggle-character";
 
