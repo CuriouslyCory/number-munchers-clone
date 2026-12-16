@@ -52,7 +52,7 @@ alwaysApply: true
 │     └─ server.ts
 ├─ .env
 ├─ .env.example
-├─ .eslintrc.cjs
+├─ .oxlintrc.json
 ├─ .gitignore
 ├─ drizzle.config.ts
 ├─ next-env.d.ts

@@ -26,7 +26,7 @@ A modern web-based remake of the classic educational game "Number Munchers". Pra
 - **Database:** PostgreSQL
 - **Development:**
   - TypeScript 6
-  - ESLint
+  - [Oxlint](https://oxc.rs/docs/guide/usage/linter) (type-aware)
   - Prettier
   - pnpm (package manager)
 
