@@ -1,3 +1,7 @@
+import { BOARD_COLUMNS, BOARD_ROWS, type Position } from "./board-geometry.ts";
+
+export type { Position } from "./board-geometry.ts";
+
 export enum GameRule {
   MULTIPLES = "multiples",
   FACTORS = "factors",
@@ -10,11 +14,6 @@ export enum GameRule {
 export interface Cell {
   value: number | string;
   munched: boolean;
-}
-
-export interface Position {
-  x: number;
-  y: number;
 }
 
 export interface Troggle {
@@ -139,9 +138,9 @@ export function generateGameBoard(level: number): {
   }
 
   // Create the grid
-  for (let y = 0; y < 5; y++) {
+  for (let y = 0; y < BOARD_ROWS; y++) {
     const row: Cell[] = [];
-    for (let x = 0; x < 6; x++) {
+    for (let x = 0; x < BOARD_COLUMNS; x++) {
       if (numberPool.length > 0) {
         const value = numberPool.pop() ?? 1;
         row.push({ value, munched: false });
@@ -172,8 +171,8 @@ export function generateGameBoard(level: number): {
 
     // Find cells to replace with correct answers
     let added = 0;
-    for (let y = 0; y < 5 && added < neededCorrect; y++) {
-      for (let x = 0; x < 6 && added < neededCorrect; x++) {
+    for (let y = 0; y < BOARD_ROWS && added < neededCorrect; y++) {
+      for (let x = 0; x < BOARD_COLUMNS && added < neededCorrect; x++) {
         const cell = grid[y]?.[x];
         if (!cell || !checkAnswer(cell.value, rule, ruleValue)) {
           // Replace with a correct answer

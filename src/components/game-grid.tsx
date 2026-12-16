@@ -1,4 +1,5 @@
-import type { Cell, Position, Troggle } from "~/lib/game-logic";
+import { BOARD_COLUMNS, BOARD_ROWS, type Position } from "~/lib/board-geometry";
+import type { Cell, Troggle } from "~/lib/game-logic";
 import MuncherCharacter from "./muncher-character";
 import TroggleCharacter from "./troggle-character";
 
@@ -8,62 +9,56 @@ interface GameGridProps {
   troggles: Troggle[];
 }
 
+function actorPlacement({ x, y }: Position) {
+  return {
+    gridColumn: `${x + 1} / span 1`,
+    gridRow: `${y + 1} / span 1`,
+  };
+}
+
 export default function GameGrid({ grid, muncher, troggles }: GameGridProps) {
-  if (grid.length === 0) {
-    // Return empty grid if game hasn't started
-    return (
-      <div className="grid aspect-[6/5] w-full grid-cols-6 grid-rows-5 border-4 border-pink-500 bg-blue-900">
-        {Array.from({ length: 30 }).map((_, index) => (
-          <div
-            key={index}
-            className="flex items-center justify-center border border-pink-500 font-mono text-3xl font-bold"
-          />
-        ))}
-      </div>
-    );
-  }
+  const cells = grid.length
+    ? grid.flat()
+    : Array.from<undefined>({ length: BOARD_ROWS * BOARD_COLUMNS });
 
   return (
-    <div className="relative grid aspect-[6/5] w-full grid-cols-6 grid-rows-5 border-4 border-pink-500 bg-blue-900">
-      {grid.map((row, y) =>
-        row.map((cell, x) => (
-          <div
-            key={`${y}-${x}`}
-            className="flex items-center justify-center border border-pink-500 font-mono text-3xl font-bold"
-          >
-            {!cell.munched && cell.value}
-          </div>
-        )),
-      )}
-
-      {/* Muncher */}
-      <div
-        className="absolute transition duration-200"
-        style={{
-          top: `${muncher.y * 20}%`,
-          left: `${muncher.x * 16.666}%`,
-          width: "16.666%",
-          height: "20%",
-        }}
-      >
-        <MuncherCharacter />
-      </div>
-
-      {/* Troggles */}
-      {troggles.map((troggle) => (
+    <div
+      className="relative grid w-full border-4 border-pink-500 bg-blue-900"
+      style={{
+        aspectRatio: `${BOARD_COLUMNS} / ${BOARD_ROWS}`,
+        gridTemplateColumns: `repeat(${BOARD_COLUMNS}, minmax(0, 1fr))`,
+        gridTemplateRows: `repeat(${BOARD_ROWS}, minmax(0, 1fr))`,
+      }}
+    >
+      {cells.map((cell, index) => (
         <div
-          key={troggle.id}
-          className="absolute transition duration-200"
-          style={{
-            top: `${troggle.position.y * 20}%`,
-            left: `${troggle.position.x * 16.666}%`,
-            width: "16.666%",
-            height: "20%",
-          }}
+          key={index}
+          className="flex items-center justify-center border border-pink-500 font-mono text-3xl font-bold"
         >
-          <TroggleCharacter type={troggle.type} />
+          {cell && !cell.munched && cell.value}
         </div>
       ))}
+
+      {grid.length > 0 && (
+        <>
+          <div
+            className="absolute inset-0 transition duration-200"
+            style={actorPlacement(muncher)}
+          >
+            <MuncherCharacter />
+          </div>
+
+          {troggles.map((troggle) => (
+            <div
+              key={troggle.id}
+              className="absolute inset-0 transition duration-200"
+              style={actorPlacement(troggle.position)}
+            >
+              <TroggleCharacter type={troggle.type} />
+            </div>
+          ))}
+        </>
+      )}
     </div>
   );
 }

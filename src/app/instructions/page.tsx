@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Button } from "~/components/ui/button";
+import { BOARD_COLUMNS, BOARD_ROWS } from "~/lib/board-geometry";
 
 export default function InstructionsPage() {
   return (
@@ -21,7 +22,10 @@ export default function InstructionsPage() {
           <section>
             <h2 className="mb-2 text-xl font-bold">How to Play</h2>
             <ul className="list-disc space-y-2 ps-5">
-              <li>The game presents a 5x6 grid of numbers.</li>
+              <li>
+                The game presents a {BOARD_ROWS}x{BOARD_COLUMNS} grid of
+                numbers.
+              </li>
               <li>
                 At the top of the screen, a math rule is displayed (e.g.,
                 Multiples of 3, Prime Numbers).

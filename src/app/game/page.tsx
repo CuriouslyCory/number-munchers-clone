@@ -7,11 +7,17 @@ import GameGrid from "~/components/game-grid";
 import GameHeader from "~/components/game-header";
 import GameFooter from "~/components/game-footer";
 import {
+  DIRECTIONS,
+  MUNCHER_START,
+  TROGGLE_START,
+  move,
+  type Position,
+} from "~/lib/board-geometry";
+import {
   generateGameBoard,
   checkAnswer,
   GameRule,
   type GameState,
-  type Position,
   type Troggle,
 } from "~/lib/game-logic";
 
@@ -24,7 +30,7 @@ export default function GamePage() {
     rule: GameRule.MULTIPLES,
     ruleValue: 2,
     grid: [],
-    muncher: { x: 2, y: 2 },
+    muncher: MUNCHER_START,
     troggles: [],
     gameStatus: "ready", // ready, playing, paused, gameOver
   });
@@ -36,7 +42,7 @@ export default function GamePage() {
     const initialTroggles: Troggle[] = [
       {
         id: 1,
-        position: { x: 0, y: 0 },
+        position: TROGGLE_START,
         type: "random",
         direction: "right",
       },
@@ -47,7 +53,7 @@ export default function GamePage() {
       grid,
       rule,
       ruleValue,
-      muncher: { x: 2, y: 2 },
+      muncher: MUNCHER_START,
       troggles: initialTroggles,
       gameStatus: "playing",
     }));
@@ -58,20 +64,20 @@ export default function GamePage() {
       if (gameState.gameStatus !== "playing") return;
 
       const { muncher, grid } = gameState;
-      const newPosition: Position = { ...muncher };
+      let newPosition: Position;
 
       switch (e.key) {
         case "ArrowUp":
-          if (muncher.y > 0) newPosition.y -= 1;
+          newPosition = move(muncher, "up");
           break;
         case "ArrowDown":
-          if (muncher.y < 4) newPosition.y += 1;
+          newPosition = move(muncher, "down");
           break;
         case "ArrowLeft":
-          if (muncher.x > 0) newPosition.x -= 1;
+          newPosition = move(muncher, "left");
           break;
         case "ArrowRight":
-          if (muncher.x < 5) newPosition.x += 1;
+          newPosition = move(muncher, "right");
           break;
         case " ":
           // Munch the current cell
@@ -157,31 +163,13 @@ export default function GamePage() {
       setGameState((prev) => {
         const newTroggles = prev.troggles.map((troggle) => {
           // Simple random movement for now
-          const directions = ["up", "down", "left", "right"] as const;
           const randomDirection =
-            directions[Math.floor(Math.random() * directions.length)] ??
+            DIRECTIONS[Math.floor(Math.random() * DIRECTIONS.length)] ??
             "right";
-
-          const newPosition = { ...troggle.position };
-
-          switch (randomDirection) {
-            case "up":
-              if (newPosition.y > 0) newPosition.y -= 1;
-              break;
-            case "down":
-              if (newPosition.y < 4) newPosition.y += 1;
-              break;
-            case "left":
-              if (newPosition.x > 0) newPosition.x -= 1;
-              break;
-            case "right":
-              if (newPosition.x < 5) newPosition.x += 1;
-              break;
-          }
 
           return {
             ...troggle,
-            position: newPosition,
+            position: move(troggle.position, randomDirection),
             direction: randomDirection,
           };
         });
@@ -251,7 +239,7 @@ export default function GamePage() {
                 rule: GameRule.MULTIPLES,
                 ruleValue: 2,
                 grid: [],
-                muncher: { x: 2, y: 2 },
+                muncher: MUNCHER_START,
                 troggles: [],
                 gameStatus: "ready",
               });

@@ -129,9 +129,10 @@ Alternatively, you can connect your GitHub repository to Vercel for automatic de
 
 ## 🧪 Testing
 
-Run lint, type checking, formatting checks, and the production build:
+Run tests, lint, type checking, formatting checks, and the production build:
 
 ```bash
+pnpm test
 pnpm check
 pnpm format:check
 pnpm build
