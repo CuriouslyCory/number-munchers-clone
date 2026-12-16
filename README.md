@@ -4,7 +4,7 @@ A modern web-based remake of the classic educational game "Number Munchers". Pra
 
 ## 🎯 Features
 
-- 🧮 Multiple game modes (Multiples, Factors, Primes, Equations, Inequalities)
+- 🧮 Five math rules (multiples, factors, primes, less than, and greater than)
 - 🎨 Modern, responsive design
 - 🏆 Score tracking and leaderboards
 - 🎵 Retro-inspired sound effects
@@ -129,7 +129,7 @@ Alternatively, you can connect your GitHub repository to Vercel for automatic de
 
 ## 🧪 Testing
 
-Run tests, lint, type checking, formatting checks, and the production build:
+Run the unit tests with the built-in Node.js test runner, then check lint, types, formatting, and the production build.
 
 ```bash
 pnpm test
