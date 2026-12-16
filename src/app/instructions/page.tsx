@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Button } from "~/components/ui/button";
 import { BOARD_COLUMNS, BOARD_ROWS } from "~/lib/board-geometry";
+import { ruleInstructions } from "~/lib/game-logic";
 
 export default function InstructionsPage() {
   return (
@@ -26,10 +27,7 @@ export default function InstructionsPage() {
                 The game presents a {BOARD_ROWS}x{BOARD_COLUMNS} grid of
                 numbers.
               </li>
-              <li>
-                At the top of the screen, a math rule is displayed (e.g.,
-                Multiples of 3, Prime Numbers).
-              </li>
+              <li>Read the math rule at the top of the screen.</li>
               <li>
                 Control the Muncher using arrow keys to move across the grid.
               </li>
@@ -42,27 +40,17 @@ export default function InstructionsPage() {
 
           <section>
             <h2 className="mb-2 text-xl font-bold">Types of Rules</h2>
-            <ul className="list-disc space-y-2 ps-5">
-              <li>
-                <strong>Multiples</strong> – Eat numbers that are multiples of a
-                target number (e.g., 3, 5, 10).
-              </li>
-              <li>
-                <strong>Factors</strong> – Eat numbers that divide evenly into a
-                given number.
-              </li>
-              <li>
-                <strong>Primes</strong> – Eat prime numbers only.
-              </li>
-              <li>
-                <strong>Equal Equations</strong> – Eat equations that match a
-                given value.
-              </li>
-              <li>
-                <strong>Inequalities</strong> – Eat numbers or equations that
-                meet inequality conditions (e.g., &lt; 10).
-              </li>
-            </ul>
+            <p className="mb-2">
+              These are the first five levels. The rules repeat in this order
+              with larger targets.
+            </p>
+            <ol className="list-decimal space-y-2 ps-5">
+              {ruleInstructions.map(({ rule, example, instruction }) => (
+                <li key={rule}>
+                  <strong>{example}</strong> – {instruction}
+                </li>
+              ))}
+            </ol>
           </section>
 
           <section>
@@ -88,10 +76,7 @@ export default function InstructionsPage() {
               <li>
                 Wrong munches or getting caught by a Troggle lose you a life.
               </li>
-              <li>
-                Bonus levels appear occasionally, where you munch without
-                worrying about rules or enemies.
-              </li>
+              <li>Eat every correct number to advance to the next level.</li>
             </ul>
           </section>
         </div>
