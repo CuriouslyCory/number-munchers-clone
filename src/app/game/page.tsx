@@ -20,6 +20,7 @@ import {
   type GameState,
   type Troggle,
 } from "~/lib/game-logic";
+import { useSaveHighScore } from "./use-save-high-score";
 
 export default function GamePage() {
   const router = useRouter();
@@ -34,6 +35,8 @@ export default function GamePage() {
     troggles: [],
     gameStatus: "ready", // ready, playing, paused, gameOver
   });
+
+  useSaveHighScore(gameState.gameStatus, gameState.score);
 
   const startGame = useCallback(() => {
     const { grid, rule, ruleValue } = generateGameBoard(gameState.level);
