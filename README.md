@@ -14,7 +14,7 @@ A modern web-based remake of the classic educational game "Number Munchers". Pra
 
 ## 🛠️ Tech Stack
 
-- **Framework:** [Next.js 15](https://nextjs.org/)
+- **Framework:** [Next.js 16](https://nextjs.org/)
 - **Frontend:**
   - [React 19](https://react.dev/)
   - [TailwindCSS 4](https://tailwindcss.com/)
@@ -25,7 +25,7 @@ A modern web-based remake of the classic educational game "Number Munchers". Pra
   - [NextAuth.js](https://next-auth.js.org/) for authentication
 - **Database:** PostgreSQL
 - **Development:**
-  - TypeScript
+  - TypeScript 6
   - ESLint
   - Prettier
   - pnpm (package manager)
@@ -34,8 +34,8 @@ A modern web-based remake of the classic educational game "Number Munchers". Pra
 
 ### Prerequisites
 
-- Node.js 18.0 or higher
-- pnpm 8.0 or higher
+- Node.js 26.15.0 (use `nvm install` in the repository to select the version in `.nvmrc`)
+- pnpm 12.29.0 (pinned in `package.json`)
 - PostgreSQL 15 or higher
 - Docker or Podman (for local database)
 
@@ -51,7 +51,7 @@ cd number-munchers-clone
 2. Install dependencies:
 
 ```bash
-pnpm install
+pnpm install --frozen-lockfile
 ```
 
 3. Copy the example environment file:
@@ -129,10 +129,12 @@ Alternatively, you can connect your GitHub repository to Vercel for automatic de
 
 ## 🧪 Testing
 
-Run the test suite:
+Run lint, type checking, formatting checks, and the production build:
 
 ```bash
-pnpm test
+pnpm check
+pnpm format:check
+pnpm build
 ```
 
 ## 📖 Documentation
