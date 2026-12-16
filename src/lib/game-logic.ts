@@ -1,6 +1,4 @@
-import { BOARD_COLUMNS, BOARD_ROWS, type Position } from "./board-geometry.ts";
-
-export type { Position } from "./board-geometry.ts";
+import { BOARD_COLUMNS, BOARD_ROWS } from "./board-geometry.ts";
 
 // Declaration order is the order of play.
 export const GameRule = {
@@ -16,25 +14,6 @@ export type GameRule = (typeof GameRule)[keyof typeof GameRule];
 export interface Cell {
   value: number | string;
   munched: boolean;
-}
-
-export interface Troggle {
-  id: number;
-  position: Position;
-  type: string;
-  direction: string;
-}
-
-export interface GameState {
-  level: number;
-  score: number;
-  lives: number;
-  rule: GameRule;
-  ruleValue: number;
-  grid: Cell[][];
-  muncher: Position;
-  troggles: Troggle[];
-  gameStatus: "ready" | "playing" | "paused" | "gameOver";
 }
 
 export function isPrime(num: number): boolean {
