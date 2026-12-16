@@ -1,38 +1,19 @@
 "use client";
 
-import { useState } from "react";
+import { useSyncExternalStore } from "react";
 import Link from "next/link";
 import { Button } from "~/components/ui/button";
+import { highScores, rankedScores } from "~/lib/high-scores";
 
-interface HighScore {
-  name: string;
-  score: number;
-  date: string;
-}
-
-const sampleScores: HighScore[] = [
-  { name: "MATH", score: 1200, date: "2023-01-15" },
-  { name: "WHIZ", score: 950, date: "2023-02-10" },
-  { name: "PROF", score: 800, date: "2023-03-05" },
-  { name: "NERD", score: 650, date: "2023-04-20" },
-  { name: "COOL", score: 500, date: "2023-05-12" },
-];
-
-function loadHighScores(): HighScore[] {
-  if (typeof window === "undefined") return sampleScores;
-  const storedScores = localStorage.getItem("numberMunchersHighScores");
-  if (storedScores) {
-    return JSON.parse(storedScores) as HighScore[];
-  }
-  localStorage.setItem(
-    "numberMunchersHighScores",
-    JSON.stringify(sampleScores),
-  );
-  return sampleScores;
+function subscribe(onChange: () => void) {
+  highScores.seed();
+  window.addEventListener("storage", onChange);
+  return () => window.removeEventListener("storage", onChange);
 }
 
 export default function HighScoresPage() {
-  const [highScores] = useState<HighScore[]>(loadHighScores);
+  const snapshot = useSyncExternalStore(subscribe, highScores.read, () => null);
+  const scores = rankedScores(snapshot);
 
   return (
     <div className="flex min-h-screen flex-col items-center bg-blue-950 p-4 text-white">
@@ -51,7 +32,7 @@ export default function HighScoresPage() {
               </tr>
             </thead>
             <tbody>
-              {highScores.map((score, index) => (
+              {scores.map((score, index) => (
                 <tr key={index} className="border-b border-pink-500/30">
                   <td className="py-2">{index + 1}</td>
                   <td className="py-2 font-mono">{score.name}</td>
