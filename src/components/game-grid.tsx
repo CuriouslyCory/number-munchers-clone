@@ -1,35 +1,35 @@
-import type { Cell, Position, Troggle } from "~/lib/game-logic"
-import MuncherCharacter from "./muncher-character"
-import TroggleCharacter from "./troggle-character"
+import type { Cell, Position, Troggle } from "~/lib/game-logic";
+import MuncherCharacter from "./muncher-character";
+import TroggleCharacter from "./troggle-character";
 
 interface GameGridProps {
-  grid: Cell[][]
-  muncher: Position
-  troggles: Troggle[]
+  grid: Cell[][];
+  muncher: Position;
+  troggles: Troggle[];
 }
 
 export default function GameGrid({ grid, muncher, troggles }: GameGridProps) {
   if (grid.length === 0) {
     // Return empty grid if game hasn't started
     return (
-      <div className="border-4 border-pink-500 bg-blue-900 grid grid-cols-6 grid-rows-5 aspect-[6/5] w-full">
+      <div className="grid aspect-[6/5] w-full grid-cols-6 grid-rows-5 border-4 border-pink-500 bg-blue-900">
         {Array.from({ length: 30 }).map((_, index) => (
           <div
             key={index}
-            className="border border-pink-500 flex items-center justify-center text-3xl font-bold font-mono"
+            className="flex items-center justify-center border border-pink-500 font-mono text-3xl font-bold"
           />
         ))}
       </div>
-    )
+    );
   }
 
   return (
-    <div className="border-4 border-pink-500 bg-blue-900 grid grid-cols-6 grid-rows-5 aspect-[6/5] w-full relative">
+    <div className="relative grid aspect-[6/5] w-full grid-cols-6 grid-rows-5 border-4 border-pink-500 bg-blue-900">
       {grid.map((row, y) =>
         row.map((cell, x) => (
           <div
             key={`${y}-${x}`}
-            className="border border-pink-500 flex items-center justify-center text-3xl font-bold font-mono"
+            className="flex items-center justify-center border border-pink-500 font-mono text-3xl font-bold"
           >
             {!cell.munched && cell.value}
           </div>
@@ -65,6 +65,5 @@ export default function GameGrid({ grid, muncher, troggles }: GameGridProps) {
         </div>
       ))}
     </div>
-  )
+  );
 }
-

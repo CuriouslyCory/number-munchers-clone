@@ -1,19 +1,18 @@
 export default function MuncherCharacter() {
   return (
-    <div className="w-full h-full flex items-center justify-center">
-      <div className="w-4/5 h-4/5 bg-green-500 relative">
+    <div className="flex h-full w-full items-center justify-center">
+      <div className="relative h-4/5 w-4/5 bg-green-500">
         {/* Eyes */}
-        <div className="absolute top-1/4 start-1/4 w-1/5 h-1/5 bg-white rounded-full"></div>
-        <div className="absolute top-1/4 end-1/4 w-1/5 h-1/5 bg-white rounded-full"></div>
+        <div className="absolute start-1/4 top-1/4 h-1/5 w-1/5 rounded-full bg-white"></div>
+        <div className="absolute end-1/4 top-1/4 h-1/5 w-1/5 rounded-full bg-white"></div>
 
         {/* Mouth */}
-        <div className="absolute bottom-1/4 start-1/4 w-1/2 h-1/5 bg-black"></div>
+        <div className="absolute start-1/4 bottom-1/4 h-1/5 w-1/2 bg-black"></div>
 
         {/* Legs */}
-        <div className="absolute bottom-0 start-1/4 w-1/6 h-1/4 bg-green-500"></div>
-        <div className="absolute bottom-0 end-1/4 w-1/6 h-1/4 bg-green-500"></div>
+        <div className="absolute start-1/4 bottom-0 h-1/4 w-1/6 bg-green-500"></div>
+        <div className="absolute end-1/4 bottom-0 h-1/4 w-1/6 bg-green-500"></div>
       </div>
     </div>
-  )
+  );
 }
-
